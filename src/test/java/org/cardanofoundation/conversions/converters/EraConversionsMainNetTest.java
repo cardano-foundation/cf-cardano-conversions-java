@@ -1,7 +1,10 @@
 package org.cardanofoundation.conversions.converters;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.cardanofoundation.conversions.domain.EraType.*;
+import static org.cardanofoundation.conversions.domain.EraType.Babbage;
+import static org.cardanofoundation.conversions.domain.EraType.Byron;
+import static org.cardanofoundation.conversions.domain.EraType.Conway;
+import static org.cardanofoundation.conversions.domain.EraType.Shelley;
 import static org.cardanofoundation.conversions.domain.NetworkType.MAINNET;
 
 import java.time.LocalDateTime;

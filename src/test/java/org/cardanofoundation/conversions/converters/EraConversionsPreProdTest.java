@@ -1,7 +1,9 @@
 package org.cardanofoundation.conversions.converters;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.cardanofoundation.conversions.domain.EraType.*;
+import static org.cardanofoundation.conversions.domain.EraType.Babbage;
+import static org.cardanofoundation.conversions.domain.EraType.Conway;
+import static org.cardanofoundation.conversions.domain.EraType.Shelley;
 import static org.cardanofoundation.conversions.domain.NetworkType.PREPROD;
 
 import java.time.LocalDateTime;
@@ -19,6 +21,18 @@ class EraConversionsPreProdTest {
   public void setup() {
     var converters = ClasspathConversionsFactory.createConverters(PREPROD);
     eraConversions = converters.era();
+  }
+
+  @Test
+  void firstTheoreticalSlot() {
+    var shelleySlot = eraConversions.firstTheoreticalSlot(Shelley);
+    assertThat(shelleySlot).isEqualTo(86400L);
+  }
+
+  @Test
+  void lastTheoreticalSlot() {
+    var shelleySlot = eraConversions.lastTheoreticalSlot(Shelley).orElseThrow();
+    assertThat(shelleySlot).isEqualTo(518399L);
   }
 
   // era, firstTheoretical, firstReal, lastTheoretical, lastReal (data: Koios preprod)
