@@ -11,6 +11,14 @@ import java.util.List;
 import java.util.Optional;
 import org.cardanofoundation.conversions.domain.*;
 
+/**
+ * Mainnet hard fork history.
+ *
+ * <p>Epochs at which protocol versions change come from Koios {@code epoch_params}. Real slots are
+ * the first / last blocks minted in a given range of epochs (Koios {@code blocks}). Theoretical
+ * slots: Byron epoch = 21_600 slots, post Byron epoch = 432_000 slots starting at slot 4_492_800
+ * (epoch 208).
+ */
 public class MainNetEraHistoryFactory {
 
   public static List<EraHistoryItem> eraHistoryItems(GenesisPaths genesisPaths) {
@@ -31,26 +39,26 @@ public class MainNetEraHistoryFactory {
         new EraHistoryItem(
             Phase.Byron,
             new Era(Byron, Optional.of(genesisPaths.byronLink())),
-            3801600L,
-            Optional.of(4_492_799L),
+            3_801_600L,
+            Optional.of(4_492_799L), // https://cardanoscan.io/block/4490510
             3_801_600L,
             Optional.of(4_492_800L - 1L),
             176,
             Optional.of(207),
-            ProtocolVersion.VER_1_0,
+            VER_1_0,
             Optional.empty(),
             Ouroboros_BFT,
             false),
         new EraHistoryItem(
             Phase.Shelley,
             new Era(Shelley, Optional.of(genesisPaths.shelleyLink())),
-            4_492_800L,
+            4_492_800L, // https://cardanoscan.io/block/4490511
             Optional.of(16_588_737L),
             4_492_800L,
             Optional.of(16_588_800L - 1L),
             208,
             Optional.of(235),
-            ProtocolVersion.VER_2_0,
+            VER_2_0,
             Optional.of(TPraos),
             Ouroboros_Praos,
             false),
@@ -63,7 +71,7 @@ public class MainNetEraHistoryFactory {
             Optional.of(23_068_800L - 1L),
             236,
             Optional.of(250),
-            ProtocolVersion.VER_3_0,
+            VER_3_0,
             Optional.of(TPraos),
             Ouroboros_Praos,
             false),
@@ -76,7 +84,7 @@ public class MainNetEraHistoryFactory {
             Optional.of(39_916_800L - 1L),
             251,
             Optional.of(289),
-            ProtocolVersion.VER_4_0,
+            VER_4_0,
             Optional.of(TPraos),
             Ouroboros_Praos,
             false),
@@ -89,7 +97,7 @@ public class MainNetEraHistoryFactory {
             Optional.of(43_372_800L - 1L),
             290,
             Optional.of(297),
-            ProtocolVersion.VER_5_0,
+            VER_5_0,
             Optional.of(TPraos),
             Ouroboros_Praos,
             false),
@@ -115,7 +123,7 @@ public class MainNetEraHistoryFactory {
             Optional.of(84_844_800L - 1L),
             365,
             Optional.of(393),
-            ProtocolVersion.VER_7_0,
+            VER_7_0,
             Optional.of(Praos),
             Ouroboros_Praos,
             false),
@@ -127,7 +135,7 @@ public class MainNetEraHistoryFactory {
             84_844_800L,
             Optional.of(133_660_800L - 1L),
             394,
-            Optional.of(507 - 1),
+            Optional.of(506),
             VER_8_0,
             Optional.of(Praos),
             Ouroboros_Praos,
@@ -136,14 +144,38 @@ public class MainNetEraHistoryFactory {
             Phase.Voltaire,
             Era.noGenesis(EraType.Conway),
             133_660_855L, // https://cardanoscan.io/block/10781331
-            Optional
-                .empty(), // Conway era is an active era soon, and we don't know when it ends yet
+            Optional.of(146_620_747L), // https://cardanoscan.io/block/11416645
             133_660_800L,
-            Optional
-                .empty(), // Conway era is an active era soon, and we don't know when it ends yet
+            Optional.of(146_620_800L - 1L),
             507,
+            Optional.of(536),
+            VER_9_0,
+            Optional.of(Praos),
+            Ouroboros_Praos,
+            false),
+        new EraHistoryItem(
+            Phase.Voltaire,
+            Era.noGenesis(EraType.Conway),
+            146_620_809L, // https://cardanoscan.io/block/11416646
+            Optional.of(192_844_727L), // https://cardanoscan.io/block/13695758
+            146_620_800L,
+            Optional.of(192_844_800L - 1L),
+            537,
+            Optional.of(643),
+            VER_10_0,
+            Optional.of(Praos),
+            Ouroboros_Praos,
+            false),
+        new EraHistoryItem(
+            Phase.Voltaire,
+            Era.noGenesis(EraType.Conway),
+            192_845_302L, // https://cardanoscan.io/block/13695759
+            Optional.empty(), // current era, end unknown
+            192_844_800L,
             Optional.empty(),
-            VER_9_1,
+            644,
+            Optional.empty(),
+            VER_11_0,
             Optional.of(Praos),
             Ouroboros_Praos,
             true));

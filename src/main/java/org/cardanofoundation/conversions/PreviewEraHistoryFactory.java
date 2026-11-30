@@ -6,7 +6,7 @@ import static org.cardanofoundation.conversions.domain.LedgerProtocol.Praos;
 import static org.cardanofoundation.conversions.domain.LedgerProtocol.TPraos;
 import static org.cardanofoundation.conversions.domain.ProtocolVersion.VER_6_0;
 import static org.cardanofoundation.conversions.domain.ProtocolVersion.VER_7_0;
-import static org.cardanofoundation.conversions.domain.ProtocolVersion.VER_9_1;
+import static org.cardanofoundation.conversions.domain.ProtocolVersion.VER_9_0;
 
 import java.util.List;
 import java.util.Optional;
@@ -56,7 +56,7 @@ public class PreviewEraHistoryFactory {
             Optional.empty(),
             646,
             Optional.empty(),
-            VER_9_1,
+            VER_9_0,
             Optional.of(Praos),
             Ouroboros_Praos,
             true));
