@@ -28,8 +28,8 @@ public class PreviewEraHistoryFactory {
         new EraHistoryItem(
             Phase.Gougen,
             new Era(Alonzo, Optional.of(genesisPaths.shelleyLink())),
-            0L,
-            Optional.of(259_180L),
+            0L, // https://preview.cardanoscan.io/block/0
+            Optional.of(259_180L), // https://preview.cardanoscan.io/block/13011
             0L,
             Optional.of(259_200L - 1L),
             0,
@@ -41,8 +41,8 @@ public class PreviewEraHistoryFactory {
         new EraHistoryItem(
             Phase.Gougen,
             Era.noGenesis(EraType.Babbage),
-            259_215L,
-            Optional.of(1_900_788L),
+            259_215L, // https://preview.cardanoscan.io/block/13012
+            Optional.of(1_900_788L), // https://preview.cardanoscan.io/block/88855
             259_200L,
             Optional.of(1_900_800L - 1L),
             3,
@@ -54,8 +54,8 @@ public class PreviewEraHistoryFactory {
         new EraHistoryItem(
             Phase.Gougen,
             Era.noGenesis(EraType.Babbage),
-            1_900_893L,
-            Optional.of(55_814_394L),
+            1_900_893L, // https://preview.cardanoscan.io/block/88856
+            Optional.of(55_814_394L), // https://preview.cardanoscan.io/block/2344008
             1_900_800L,
             Optional.of(55_814_400L - 1L),
             22,
@@ -67,8 +67,8 @@ public class PreviewEraHistoryFactory {
         new EraHistoryItem(
             Phase.Voltaire,
             Era.noGenesis(EraType.Conway),
-            55_814_440L,
-            Optional.of(64_195_199L),
+            55_814_440L, // https://preview.cardanoscan.io/block/2344009
+            Optional.of(64_195_199L), // https://preview.cardanoscan.io/block/2645980
             55_814_400L,
             Optional.of(64_195_200L - 1L),
             646,
@@ -80,8 +80,8 @@ public class PreviewEraHistoryFactory {
         new EraHistoryItem(
             Phase.Voltaire,
             Era.noGenesis(EraType.Conway),
-            64_195_215L,
-            Optional.of(111_542_391L),
+            64_195_215L, // https://preview.cardanoscan.io/block/2645981
+            Optional.of(111_542_391L), // https://preview.cardanoscan.io/block/4261692
             64_195_200L,
             Optional.of(111_542_400L - 1L),
             743,
@@ -93,7 +93,7 @@ public class PreviewEraHistoryFactory {
         new EraHistoryItem(
             Phase.Voltaire,
             Era.noGenesis(EraType.Conway),
-            111_542_403L,
+            111_542_403L, // https://preview.cardanoscan.io/block/4261693
             Optional.empty(), // Conway is the currently running era
             111_542_400L,
             Optional.empty(),

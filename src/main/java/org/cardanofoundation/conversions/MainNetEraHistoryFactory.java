@@ -18,8 +18,8 @@ public class MainNetEraHistoryFactory {
         new EraHistoryItem(
             Phase.Byron,
             new Era(Byron, Optional.of(genesisPaths.byronLink())),
-            0L,
-            Optional.of(3_801_599L),
+            0L, // https://cardanoscan.io/block/1
+            Optional.of(3_801_599L), // https://cardanoscan.io/block/3799517
             0L,
             Optional.of(3_801_600L - 1L),
             0,
@@ -31,8 +31,8 @@ public class MainNetEraHistoryFactory {
         new EraHistoryItem(
             Phase.Byron,
             new Era(Byron, Optional.of(genesisPaths.byronLink())),
-            3801600L,
-            Optional.of(4_492_799L),
+            3801600L, // https://cardanoscan.io/block/3799518
+            Optional.of(4_492_799L), // https://cardanoscan.io/block/4490510
             3_801_600L,
             Optional.of(4_492_800L - 1L),
             176,
@@ -44,8 +44,8 @@ public class MainNetEraHistoryFactory {
         new EraHistoryItem(
             Phase.Shelley,
             new Era(Shelley, Optional.of(genesisPaths.shelleyLink())),
-            4_492_800L,
-            Optional.of(16_588_737L),
+            4_492_800L, // https://cardanoscan.io/block/4490511
+            Optional.of(16_588_737L), // https://cardanoscan.io/block/5086523
             4_492_800L,
             Optional.of(16_588_800L - 1L),
             208,
@@ -57,8 +57,8 @@ public class MainNetEraHistoryFactory {
         new EraHistoryItem(
             Phase.Gougen,
             Era.noGenesis(EraType.Allegra),
-            16_588_800L,
-            Optional.of(23_068_793L),
+            16_588_800L, // https://cardanoscan.io/block/5086524
+            Optional.of(23_068_793L), // https://cardanoscan.io/block/5406746
             16_588_800L,
             Optional.of(23_068_800L - 1L),
             236,
@@ -70,8 +70,8 @@ public class MainNetEraHistoryFactory {
         new EraHistoryItem(
             Phase.Gougen,
             Era.noGenesis(EraType.Mary),
-            23_068_800L,
-            Optional.of(39_916_796L),
+            23_068_800L, // https://cardanoscan.io/block/5406747
+            Optional.of(39_916_796L), // https://cardanoscan.io/block/6236059
             23_068_800L,
             Optional.of(39_916_800L - 1L),
             251,
@@ -83,8 +83,8 @@ public class MainNetEraHistoryFactory {
         new EraHistoryItem(
             Phase.Gougen,
             Era.noGenesis(EraType.Alonzo),
-            39_916_975L,
-            Optional.of(43_372_792L),
+            39_916_975L, // https://cardanoscan.io/block/6236060
+            Optional.of(43_372_792L), // https://cardanoscan.io/block/6405205
             39_916_800L,
             Optional.of(43_372_800L - 1L),
             290,
@@ -96,8 +96,8 @@ public class MainNetEraHistoryFactory {
         new EraHistoryItem(
             Phase.Gougen,
             Era.noGenesis(EraType.Alonzo),
-            43_372_972L,
-            Optional.of(72_316_796L),
+            43_372_972L, // https://cardanoscan.io/block/6405206
+            Optional.of(72_316_796L), // https://cardanoscan.io/block/7791698
             43_372_800L,
             Optional.of(72_316_800L - 1L),
             298,
@@ -109,8 +109,8 @@ public class MainNetEraHistoryFactory {
         new EraHistoryItem(
             Phase.Gougen,
             Era.noGenesis(EraType.Babbage),
-            72_316_896L,
-            Optional.of(84_844_799L),
+            72_316_896L, // https://cardanoscan.io/block/7791699
+            Optional.of(84_844_799L), // https://cardanoscan.io/block/8400207
             72_316_800L,
             Optional.of(84_844_800L - 1L),
             365,
@@ -122,7 +122,7 @@ public class MainNetEraHistoryFactory {
         new EraHistoryItem(
             Phase.Gougen,
             Era.noGenesis(EraType.Babbage),
-            84_844_885L,
+            84_844_885L, // https://cardanoscan.io/block/8400208
             Optional.of(133_660_799L), // https://cardanoscan.io/block/10781330
             84_844_800L,
             Optional.of(133_660_800L - 1L),
