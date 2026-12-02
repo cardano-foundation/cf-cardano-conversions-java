@@ -1,5 +1,42 @@
 # Changelog
 
+## [2.1.0-rc1](https://github.com/cardano-foundation/cf-cardano-conversions-java/compare/v2.0.0...v2.1.0-rc1) (2026-12-02)
+
+
+### Features
+
+* add ProtocolVersion VER_9_0, VER_10_0 and VER_11_0 ([f1aa02f](https://github.com/cardano-foundation/cf-cardano-conversions-java/commit/f1aa02f26cac945a971e6f3ec09e396f7aef331f))
+* split the Conway era history by protocol version (9.0, 10.0, 11.0) on mainnet, preprod and preview ([f1aa02f](https://github.com/cardano-foundation/cf-cardano-conversions-java/commit/f1aa02f26cac945a971e6f3ec09e396f7aef331f))
+
+
+### Bug Fixes
+
+* complete and correct the era history of preprod and preview (start epochs, real first/last slots, protocol versions) ([f1aa02f](https://github.com/cardano-foundation/cf-cardano-conversions-java/commit/f1aa02f26cac945a971e6f3ec09e396f7aef331f))
+* Conway started at protocol version 9.0 on every network, not 9.1; ProtocolVersion.VER_9_1 is deprecated ([f1aa02f](https://github.com/cardano-foundation/cf-cardano-conversions-java/commit/f1aa02f26cac945a971e6f3ec09e396f7aef331f))
+* preprod Babbage starts at epoch 12, not 13 ([f1aa02f](https://github.com/cardano-foundation/cf-cardano-conversions-java/commit/f1aa02f26cac945a971e6f3ec09e396f7aef331f))
+
+
+### Dependencies
+
+* upgrade Jackson 2.16.0 to 2.22.4 (now imported through jackson-bom) ([6b37f6a](https://github.com/cardano-foundation/cf-cardano-conversions-java/commit/6b37f6a2ab6c706dbabcb56dc4e6268434fbc71f))
+
+
+### Build System
+
+* compile on JDK 17, 21 and 25; the bytecode target stays Java 17 ([e757e68](https://github.com/cardano-foundation/cf-cardano-conversions-java/commit/e757e68ca396990c7619cda942b80822a63e8ee5))
+* upgrade Lombok, SLF4J, JUnit 6, AssertJ and the Maven plugins; Maven Wrapper 3.3.4 with Maven 3.10.0 ([6b37f6a](https://github.com/cardano-foundation/cf-cardano-conversions-java/commit/6b37f6a2ab6c706dbabcb56dc4e6268434fbc71f))
+
+
+### Continuous Integration
+
+* release-please v5; publish to Maven Central only when release-please creates a release ([6b37f6a](https://github.com/cardano-foundation/cf-cardano-conversions-java/commit/6b37f6a2ab6c706dbabcb56dc4e6268434fbc71f))
+* run tests on JDK 17 and 25 ([6b37f6a](https://github.com/cardano-foundation/cf-cardano-conversions-java/commit/6b37f6a2ab6c706dbabcb56dc4e6268434fbc71f))
+
+
+### Tests
+
+* parameterized tests for every conversion on mainnet, preprod and preview, built from hard-fork boundary blocks checked against Koios and Cardanoscan ([f1aa02f](https://github.com/cardano-foundation/cf-cardano-conversions-java/commit/f1aa02f26cac945a971e6f3ec09e396f7aef331f))
+
 ## [2.0.0](https://github.com/cardano-foundation/cf-cardano-conversions-java/compare/v1.2.1...v2.0.0) (2026-07-27)
 
 
