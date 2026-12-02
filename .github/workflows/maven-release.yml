@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pull-requests: write
 
 jobs:
@@ -16,28 +17,31 @@ jobs:
     steps:
 
       - name: 🚀 release-please-action
-        uses: google-github-actions/release-please-action@v3
-        with:
-          release-type: maven
-          bump-minor-pre-major: true
-          bump-patch-for-minor-pre-major: true
+        id: release
+        uses: googleapis/release-please-action@v5
+
+      # Every step below publishes to Maven Central. Run them only when release-please has just
+      # created a release (its release PR was merged); any other push to main must not publish.
 
       - name: Checkout
-        uses: actions/checkout@v3
+        if: ${{ steps.release.outputs.release_created }}
+        uses: actions/checkout@v7
 
       - name: Set up Maven Central Repository
-        uses: actions/setup-java@v4
+        if: ${{ steps.release.outputs.release_created }}
+        uses: actions/setup-java@v6
         with:
           java-version: '17'
           distribution: 'temurin'
           server-id: central
-          server-username: MAVEN_USERNAME
-          server-password: MAVEN_PASSWORD
+          server-username-env-var: MAVEN_USERNAME
+          server-password-env-var: MAVEN_PASSWORD
           gpg-private-key: ${{ secrets.MAVEN_CENTRAL_GPG_PRIVATE_KEY }}
-          gpg-passphrase: MAVEN_GPG_PASSPHRASE
+          gpg-passphrase-env-var: MAVEN_GPG_PASSPHRASE
 
       - name: Publish package
-        run: "mvn clean deploy --batch-mode -DskipTests -Pci-cd"
+        if: ${{ steps.release.outputs.release_created }}
+        run: ./mvnw clean deploy --batch-mode -Pci-cd
         env:
           MAVEN_USERNAME: ${{ secrets.MAVEN_CENTRAL_OSSRH_USERNAME }}
           MAVEN_PASSWORD: ${{ secrets.MAVEN_CENTRAL_OSSRH_TOKEN }}
