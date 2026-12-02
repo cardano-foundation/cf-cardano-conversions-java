@@ -12,21 +12,28 @@ import java.util.List;
 import java.util.Optional;
 import org.cardanofoundation.conversions.domain.*;
 
+/**
+ * Pre-prod hard fork history.
+ *
+ * <p>Epochs at which protocol versions change come from Koios {@code epoch_params}. Real slots are
+ * the first / last blocks minted in a given range of epochs (Koios {@code blocks}). Theoretical
+ * slots: Byron epoch = 21_600 slots, post Byron epoch = 432_000 slots starting at slot 86_400
+ * (epoch 4).
+ */
 public class PreProdEraHistoryFactory {
 
-  // real first/last block slots verified against on-chain data (Koios), 2026-06
   public static List<EraHistoryItem> eraHistoryItems(GenesisPaths genesisPaths) {
     return List.of(
         new EraHistoryItem(
             Phase.Byron,
             new Era(Byron, Optional.of(genesisPaths.byronLink())),
-            2, // https://preprod.cardanoscan.io/block/1 (epoch boundary block sits at slot 0)
+            2L, // https://preprod.cardanoscan.io/block/1 (epoch boundary block sits at slot 0)
             Optional.of(84_242L), // https://preprod.cardanoscan.io/block/45
-            0,
+            0L,
             Optional.of(86_400L - 1L),
             0,
             Optional.of(3),
-            ProtocolVersion.VER_1_0,
+            VER_1_0,
             Optional.empty(),
             Ouroboros_BFT,
             false),
@@ -39,7 +46,7 @@ public class PreProdEraHistoryFactory {
             Optional.of(518_400L - 1L),
             4,
             Optional.of(4),
-            ProtocolVersion.VER_2_0,
+            VER_2_0,
             Optional.of(TPraos),
             Ouroboros_Praos,
             false),
@@ -52,7 +59,7 @@ public class PreProdEraHistoryFactory {
             Optional.of(950_400L - 1L),
             5,
             Optional.of(5),
-            ProtocolVersion.VER_3_0,
+            VER_3_0,
             Optional.of(TPraos),
             Ouroboros_Praos,
             false),
@@ -65,7 +72,7 @@ public class PreProdEraHistoryFactory {
             Optional.of(1_382_400L - 1L),
             6,
             Optional.of(6),
-            ProtocolVersion.VER_4_0,
+            VER_4_0,
             Optional.of(TPraos),
             Ouroboros_Praos,
             false),
