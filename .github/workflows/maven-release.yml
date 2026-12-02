@@ -17,12 +17,18 @@ jobs:
     steps:
 
       - name: 🚀 release-please-action
+        id: release
         uses: googleapis/release-please-action@v5
 
+      # Every step below publishes to Maven Central. Run them only when release-please has just
+      # created a release (its release PR was merged); any other push to main must not publish.
+
       - name: Checkout
+        if: ${{ steps.release.outputs.release_created }}
         uses: actions/checkout@v7
 
       - name: Set up Maven Central Repository
+        if: ${{ steps.release.outputs.release_created }}
         uses: actions/setup-java@v6
         with:
           java-version: '17'
@@ -34,6 +40,7 @@ jobs:
           gpg-passphrase-env-var: MAVEN_GPG_PASSPHRASE
 
       - name: Publish package
+        if: ${{ steps.release.outputs.release_created }}
         run: ./mvnw clean deploy --batch-mode -Pci-cd
         env:
           MAVEN_USERNAME: ${{ secrets.MAVEN_CENTRAL_OSSRH_USERNAME }}
