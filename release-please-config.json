@@ -2,6 +2,7 @@
   "packages": {
     ".": {
       "release-type": "maven",
+      "release-as": "2.1.0-rc1",
       "include-component-in-tag": false,
       "bump-minor-pre-major": true,
       "bump-patch-for-minor-pre-major": true
