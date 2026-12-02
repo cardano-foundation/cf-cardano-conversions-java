@@ -42,6 +42,18 @@ class ProtocolVersionHistoryTest {
   }
 
   @Test
+  void preview() {
+    var items = items(NetworkType.PREVIEW);
+
+    assertThat(items)
+        .extracting(EraHistoryItem::protocolVersion)
+        .containsExactly(VER_6_0, VER_7_0, VER_8_0, VER_9_0, VER_10_0, VER_11_0);
+    assertThat(items)
+        .extracting(EraHistoryItem::startEpochNo)
+        .containsExactly(0, 3, 22, 646, 743, 1291);
+  }
+
+  @Test
   void conwayStartsAtProtocolVersion9_0() {
     for (var networkType :
         new NetworkType[] {NetworkType.MAINNET, NetworkType.PREPROD, NetworkType.PREVIEW}) {
