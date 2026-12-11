@@ -28,12 +28,12 @@ Maven:
 <dependency>
     <groupId>org.cardanofoundation</groupId>
     <artifactId>cf-cardano-conversions-java</artifactId>
-    <version>2.0.0</version>
+    <version>2.1.0</version>
 </dependency>
 ```
 Gradle:
 ```
-implementation("org.cardanofoundation:cf-cardano-conversions-java:2.0.0")
+implementation("org.cardanofoundation:cf-cardano-conversions-java:2.1.0")
 ```
 
 ## Example usages:
