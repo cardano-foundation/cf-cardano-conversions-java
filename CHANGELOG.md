@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.1.0](https://github.com/cardano-foundation/cf-cardano-conversions-java/compare/v2.1.0-rc1...v2.1.0) (2026-12-11)
+
+
+### Documentation
+
+* add upgrade notes from 2.0.x to 2.1.0 to the README ([#44](https://github.com/cardano-foundation/cf-cardano-conversions-java/issues/44)) ([1dd690a](https://github.com/cardano-foundation/cf-cardano-conversions-java/commit/1dd690a6ec8a1ef454b16cee84e844d0e83f83da))
+
 ## [2.1.0-rc1](https://github.com/cardano-foundation/cf-cardano-conversions-java/compare/v2.0.0...v2.1.0-rc1) (2026-12-02)
 
 
