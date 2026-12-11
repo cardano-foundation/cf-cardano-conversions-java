@@ -36,6 +36,11 @@ Gradle:
 implementation("org.cardanofoundation:cf-cardano-conversions-java:2.1.0")
 ```
 
+## Upgrading from 2.0.x
+- `ProtocolVersion.VER_9_1` is deprecated: it was never an on-chain protocol version. Conway started at 9.0 on every network, so use `VER_9_0`. `VER_10_0` and `VER_11_0` are new.
+- The Conway era history is split by protocol version (9.0, 10.0, 11.0) on mainnet, preprod and preview, so it has more than one Conway entry.
+- The preprod and preview era histories are corrected (start epochs, first/last real slots, protocol versions); for example, preprod Babbage starts at epoch 12, not 13. Results for slots and epochs on those networks can differ from 2.0.x.
+
 ## Example usages:
 ```java
 var converters = ClasspathConversionsFactory.createConverters(NetworkType.MAINNET);
